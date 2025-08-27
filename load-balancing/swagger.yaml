@@ -1,0 +1,187 @@
+openapi: 3.0.0
+info:
+  title: API Lengkap Swagger
+  description: Contoh semua fitur Swagger/OpenAPI 3.0
+  version: 1.0.0
+  contact:
+    name: Developer
+    email: dev@example.com
+
+servers:
+  - url: http://localhost:3000
+    description: Server lokal
+  - url: https://api.example.com
+    description: Server produksi
+
+tags:
+  - name: Auth
+    description: Login & register
+  - name: Users
+    description: Operasi user
+  - name: Upload
+    description: Upload file
+
+paths:
+  /status:
+    get:
+      tags:
+        - General
+      summary: Cek status API
+      description: Endpoint ping
+      responses:
+        '200':
+          description: API aktif
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /login:
+    post:
+      tags:
+        - Auth
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login sukses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /users:
+    get:
+      tags:
+        - Users
+      summary: Ambil semua user
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Halaman
+        - in: header
+          name: X-Custom-Header
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: Daftar user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+
+  /users/{id}:
+    get:
+      tags:
+        - Users
+      summary: Ambil user berdasarkan ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: token
+          in: cookie
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Detail user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User tidak ditemukan
+
+  /upload:
+    post:
+      tags:
+        - Upload
+      summary: Upload file
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: File berhasil diupload
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+
+  responses:
+    UnauthorizedError:
+      description: Token tidak valid
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: Unauthorized
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+security:
+  - BearerAuth: []

@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: RYOUIECHZIELL API DOCUMENTATION
+  description: Ryouiechziell is a free api service for developers
+  contact:
+    name: Ryouiechziell
+    email: muhammadnazril610@gmail.com
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: main endpoint
+  - url: http://localhost:5000
+    description: secondary endpoint
+  - url: http://localhost:6000
+    description: backup endpoint
+
+paths:
+  /user:
+    get:
+      tags:
+      - ini tag user get
+    summary: ini summary user get
+    description: get all users from database
+    responses:
+      "200":
+       description: ini deskripsi 200 ok user
+       content:
+         application/json:
+           schema:
+             type: object
+           properties:
+             status:
+               type: string
+               example: 200 ok product
+  /products:
+    get:
+      tags:
+      - ini tag product get
+    summary: ini summary product get
+    description: get all products list from database
+    responses:
+      "200":
+        description: ini deskripsi 200 ok product
+        content:
+          application/json:
+            schema:
+              type: object
+            properties:
+              status:
+                type: string
+                example: 200 ok product
+

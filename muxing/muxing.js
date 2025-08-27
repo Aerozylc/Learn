@@ -1,0 +1,13 @@
+const ffmpeg = require("fluent-ffmpeg")
+const os = require("os")
+const home = os.homedir()
+
+ffmpeg()
+  .input(home+ "/storage/downloads/video.h264")
+  .input(home + "/storage/downloads/audio.aac")
+  .input(home + "/storage/downloads/subtitle.ass")
+  .outputOptions(["-c:v copy", "-c:a copy","-c:s ass"])
+  .output(home + "/storage/downloads/output.mkv")
+  .on("end", () => console.log("Berhasil Muxing"))
+  .on("error", (err) => console.log(err.message))
+  .run()
