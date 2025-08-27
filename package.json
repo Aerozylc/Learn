@@ -1,0 +1,48 @@
+{
+  "name": "nodejs",
+  "version": "1.0.0",
+  "main": "main.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Ryouiechziell",
+  "license": "ISC",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.17.16",
+    "adm-zip": "^0.5.16",
+    "bcryptjs": "^2.4.3",
+    "chalk": "^4.1.2",
+    "cheerio": "^1.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "form-data": "^4.0.1",
+    "google-auth-library": "^10.1.0",
+    "googleapis": "^150.0.1",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.1",
+    "jimp": "^0.16.13",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.14.1",
+    "node-fetch": "^3.3.2",
+    "node-telegram-bot-api": "^0.66.0",
+    "nodemailer": "^7.0.2",
+    "oauth2orize": "^1.12.0",
+    "perf_hooks": "^0.0.1",
+    "qrcode-terminal": "^0.12.0",
+    "sequelize": "^6.37.7",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0",
+    "yamljs": "^0.3.0"
+  },
+  "description": ""
+}
